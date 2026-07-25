@@ -2,12 +2,15 @@ import { defineConfig } from "vite";
 
 export default defineConfig({
   base: "/",
+
   server: {
-    host: true,
-    port: 5173,
+    host: "0.0.0.0",
   },
+
   preview: {
-    host: true,
-    port: 4173,
+    host: "0.0.0.0",
+    allowedHosts: [
+      "prueba-arjs-hiro-production.up.railway.app",
+    ],
   },
 });
