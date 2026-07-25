@@ -8,459 +8,43 @@
       content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"
     />
 
-    <title>Prueba de marcador personalizado AR.js</title>
+    <title>Prueba Hiro AR.js</title>
 
-    <!-- A-Frame -->
-    <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
+    <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
 
-    <!-- AR.js -->
-    <script src="https://cdn.jsdelivr.net/npm/@ar-js-org/ar.js@3.4.7/aframe/build/aframe-ar.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/AR-js-org/AR.js@3.4.5/aframe/build/aframe-ar.js"></script>
 
     <style>
-      * {
-        box-sizing: border-box;
-      }
-
-      html,
       body {
-        width: 100%;
-        height: 100%;
         margin: 0;
-        padding: 0;
         overflow: hidden;
-        font-family:
-          Arial, Helvetica, system-ui, sans-serif;
-        background-color: #000000;
+        font-family: Arial, sans-serif;
       }
 
-      /* =====================================================
-         INTERFAZ SOBRE LA CÁMARA
-      ===================================================== */
-
-      .interfaz {
+      #estado {
         position: fixed;
-        inset: 0;
-        z-index: 30;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        pointer-events: none;
-      }
-
-      .barra-superior {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 10px;
-        padding: 14px;
-      }
-
-      .estado {
-        display: inline-flex;
-        min-height: 44px;
-        align-items: center;
-        gap: 9px;
-        padding: 10px 14px;
-        color: #ffffff;
-        font-size: 0.8rem;
-        font-weight: 800;
-        border: 1px solid #facc15;
+        top: 20px;
+        left: 20px;
+        right: 20px;
+        z-index: 9999;
+        padding: 16px;
+        color: white;
+        font-size: 18px;
+        font-weight: bold;
+        text-align: center;
         border-radius: 12px;
-        background-color: rgba(2, 6, 23, 0.9);
-        backdrop-filter: blur(10px);
-        transition:
-          border-color 0.2s ease,
-          background-color 0.2s ease;
-      }
-
-      .estado__punto {
-        width: 10px;
-        height: 10px;
-        flex-shrink: 0;
-        border-radius: 50%;
-        background-color: #facc15;
-        box-shadow: 0 0 13px rgba(250, 204, 21, 0.9);
-      }
-
-      .estado--detectado {
-        border-color: #4ade80;
-        background-color: rgba(20, 83, 45, 0.92);
-      }
-
-      .estado--detectado .estado__punto {
-        background-color: #4ade80;
-        box-shadow: 0 0 13px rgba(74, 222, 128, 0.95);
-      }
-
-      .acciones-superiores {
-        display: flex;
-        gap: 8px;
-        pointer-events: auto;
-      }
-
-      .boton-superior {
-        display: inline-flex;
-        min-height: 43px;
-        align-items: center;
-        justify-content: center;
-        padding: 10px 14px;
-        color: #ffffff;
-        font-size: 0.76rem;
-        font-weight: 800;
-        text-decoration: none;
-        border: 1px solid rgba(255, 255, 255, 0.32);
-        border-radius: 11px;
-        background-color: rgba(15, 23, 42, 0.92);
-      }
-
-      .boton-superior--marcador {
-        color: #fdba74;
-        border-color: rgba(251, 146, 60, 0.55);
-      }
-
-      /* =====================================================
-         MARCO DE ENFOQUE
-      ===================================================== */
-
-      .guia {
-        position: absolute;
-        top: 44%;
-        left: 50%;
-        display: flex;
-        width: min(70vw, 320px);
-        flex-direction: column;
-        align-items: center;
-        gap: 13px;
-        pointer-events: none;
-        transform: translate(-50%, -50%);
-        transition:
-          opacity 0.25s ease,
-          transform 0.25s ease;
-      }
-
-      .guia--detectada {
-        opacity: 0.12;
-        transform: translate(-50%, -50%) scale(1.04);
-      }
-
-      .guia__cuadro {
-        position: relative;
-        width: 100%;
-        aspect-ratio: 1;
-        border: 2px solid rgba(251, 146, 60, 0.65);
-        border-radius: 22px;
-        box-shadow: 0 0 26px rgba(251, 146, 60, 0.17);
-      }
-
-      .esquina {
-        position: absolute;
-        width: 52px;
-        height: 52px;
-        border-color: #fb923c;
-        border-style: solid;
-      }
-
-      .esquina--1 {
-        top: -3px;
-        left: -3px;
-        border-width: 4px 0 0 4px;
-        border-radius: 21px 0 0;
-      }
-
-      .esquina--2 {
-        top: -3px;
-        right: -3px;
-        border-width: 4px 4px 0 0;
-        border-radius: 0 21px 0 0;
-      }
-
-      .esquina--3 {
-        bottom: -3px;
-        left: -3px;
-        border-width: 0 0 4px 4px;
-        border-radius: 0 0 0 21px;
-      }
-
-      .esquina--4 {
-        right: -3px;
-        bottom: -3px;
-        border-width: 0 4px 4px 0;
-        border-radius: 0 0 21px;
-      }
-
-      .guia__centro {
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        width: 38px;
-        height: 28px;
-        border: 4px dashed #fb923c;
-        border-radius: 8px;
-        transform: translate(-50%, -50%);
-      }
-
-      .guia__mensaje {
-        display: flex;
-        flex-direction: column;
-        gap: 4px;
-        padding: 10px 15px;
-        text-align: center;
-        border: 1px solid rgba(251, 146, 60, 0.55);
-        border-radius: 12px;
-        background-color: rgba(2, 6, 23, 0.88);
-        backdrop-filter: blur(10px);
-      }
-
-      .guia__mensaje strong {
-        color: #fb923c;
-        font-size: 0.86rem;
-      }
-
-      .guia__mensaje span {
-        color: #cbd5e1;
-        font-size: 0.71rem;
-      }
-
-      /* =====================================================
-         PANEL INFERIOR
-      ===================================================== */
-
-      .panel-inferior {
-        width: min(calc(100% - 24px), 520px);
-        margin: 0 auto 12px;
-        padding: 14px;
-        color: #ffffff;
-        text-align: center;
-        border: 1px solid rgba(251, 146, 60, 0.5);
-        border-radius: 15px;
-        background-color: rgba(2, 6, 23, 0.9);
-        backdrop-filter: blur(10px);
-      }
-
-      .panel-inferior strong {
-        display: block;
-        margin-bottom: 6px;
-        color: #fb923c;
-        font-size: 0.9rem;
-      }
-
-      .panel-inferior p {
-        margin: 0;
-        color: #cbd5e1;
-        font-size: 0.76rem;
-        line-height: 1.5;
-      }
-
-      .datos-prueba {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 7px;
-        margin-top: 10px;
-      }
-
-      .dato {
-        padding: 6px 9px;
-        color: #cbd5e1;
-        font-size: 0.68rem;
-        font-weight: 700;
-        border: 1px solid rgba(148, 163, 184, 0.3);
-        border-radius: 999px;
-        background-color: rgba(15, 23, 42, 0.92);
-      }
-
-      .dato--camara {
-        color: #7dd3fc;
-        border-color: rgba(56, 189, 248, 0.5);
-      }
-
-      .dato--marcador {
-        color: #fdba74;
-        border-color: rgba(251, 146, 60, 0.5);
-      }
-
-      /* =====================================================
-         PANTALLA DE CARGA
-      ===================================================== */
-
-      .cargando {
-        position: fixed;
-        inset: 0;
-        z-index: 100;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        padding: 24px;
-        color: #ffffff;
-        text-align: center;
-        background-color: #020617;
-      }
-
-      .cargando--oculto {
-        display: none;
-      }
-
-      .cargando__circulo {
-        width: 58px;
-        height: 58px;
-        margin: 0 auto 18px;
-        border: 5px solid rgba(251, 146, 60, 0.2);
-        border-top-color: #fb923c;
-        border-radius: 50%;
-        animation: girar 1s linear infinite;
-      }
-
-      .cargando h2 {
-        margin: 0 0 10px;
-      }
-
-      .cargando p {
-        margin: 0;
-        color: #94a3b8;
-        line-height: 1.5;
-      }
-
-      @keyframes girar {
-        to {
-          transform: rotate(360deg);
-        }
-      }
-
-      @media (max-width: 700px) {
-        .barra-superior {
-          padding: 11px;
-        }
-
-        .estado {
-          max-width: 55vw;
-          padding: 9px 11px;
-          font-size: 0.7rem;
-        }
-
-        .boton-superior {
-          padding: 9px 10px;
-          font-size: 0.68rem;
-        }
-
-        .guia {
-          top: 42%;
-          width: min(72vw, 300px);
-        }
-
-        .panel-inferior {
-          padding: 12px;
-        }
-      }
-
-      @media (max-height: 700px) {
-        .guia {
-          top: 38%;
-          width: min(45vh, 255px);
-        }
-
-        .panel-inferior {
-          padding: 10px 12px;
-        }
+        background: rgba(0, 0, 0, 0.75);
       }
     </style>
   </head>
 
   <body>
-    <!-- Pantalla inicial -->
-
-    <div id="cargando" class="cargando">
-      <div>
-        <div class="cargando__circulo"></div>
-
-        <h2>Inicializando la cámara...</h2>
-
-        <p>
-          Preparando el reconocimiento del marcador personalizado.
-        </p>
-      </div>
-    </div>
-
-    <!-- Interfaz -->
-
-    <div class="interfaz">
-      <div class="barra-superior">
-        <div id="estado" class="estado">
-          <span class="estado__punto"></span>
-
-          <span id="textoEstado">
-            Inicializando cámara...
-          </span>
-        </div>
-
-        <div class="acciones-superiores">
-          <a
-            class="boton-superior boton-superior--marcador"
-href="/ar/markers/hiro-personalizado.png"
-            target="_blank"
-            rel="noreferrer"
-          >
-            Ver marcador
-          </a>
-
-          <a class="boton-superior" href="/">
-            Salir
-          </a>
-        </div>
-      </div>
-
-      <div id="guia" class="guia">
-        <div class="guia__cuadro">
-          <span class="esquina esquina--1"></span>
-          <span class="esquina esquina--2"></span>
-          <span class="esquina esquina--3"></span>
-          <span class="esquina esquina--4"></span>
-
-          <div class="guia__centro"></div>
-        </div>
-
-        <div class="guia__mensaje">
-          <strong id="mensajeGuia">
-            Enfoca el marcador personalizado
-          </strong>
-
-          <span>
-            Mantén todo el borde negro dentro del cuadro
-          </span>
-        </div>
-      </div>
-
-      <div class="panel-inferior">
-        <strong>Prueba de patrón personalizado</strong>
-
-        <p id="resultado">
-          La cámara debe estar visible. Cuando se reconozca el patrón aparecerá
-          un cubo naranja sobre el marcador.
-        </p>
-
-        <div class="datos-prueba">
-          <span class="dato dato--camara">
-            Cámara: pendiente
-          </span>
-
-          <span class="dato dato--marcador">
-            Marcador: buscando
-          </span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Escena AR -->
+    <div id="estado">Cámara activa — buscando marcador Hiro...</div>
 
     <a-scene
       embedded
       vr-mode-ui="enabled: false"
-      loading-screen="enabled: false"
-      device-orientation-permission-ui="enabled: false"
-      renderer="
-        antialias: true;
-        alpha: true;
-        precision: medium;
-      "
+      renderer="logarithmicDepthBuffer: true;"
       arjs="
         sourceType: webcam;
         videoTexture: true;
@@ -469,205 +53,42 @@ href="/ar/markers/hiro-personalizado.png"
         trackingMethod: best;
       "
     >
-      <!--
-        Marcador personalizado.
-        Esta ruta apunta al archivo ubicado en:
-        frontend/public/ar/markers/hiro-personalizado.patt
-      -->
-
-    <a-marker
-  id="marcadorPersonalizado"
-  preset="hiro"
-  emitevents="true"
-  smooth="true"
-  smooth-count="5"
-  smooth-tolerance="0.01"
-  smooth-threshold="2"
->
-        <!-- Cubo naranja -->
-
+      <a-marker
+        id="marcadorHiro"
+        preset="hiro"
+        emitevents="true"
+      >
         <a-box
-          id="cuboMarcador"
           position="0 0.5 0"
-          width="1"
-          height="1"
-          depth="1"
-          material="
-            color: #fb923c;
-            opacity: 1;
-            metalness: 0.12;
-            roughness: 0.45;
-          "
+          rotation="0 45 0"
+          color="#ff7a00"
           animation="
             property: rotation;
-            from: 0 0 0;
-            to: 0 360 0;
+            to: 0 405 0;
             loop: true;
-            dur: 3000;
+            dur: 2500;
             easing: linear;
           "
         ></a-box>
-
-        <!-- Plano para comprobar el anclaje -->
-
-        <a-plane
-          position="0 0.01 0"
-          rotation="-90 0 0"
-          width="1.5"
-          height="1.5"
-          material="
-            color: #ffffff;
-            opacity: 0.24;
-            transparent: true;
-            side: double;
-          "
-        ></a-plane>
-
-        <!-- Texto aumentado -->
-
-        <a-text
-          value="MARCADOR DETECTADO"
-          position="0 1.25 0"
-          rotation="-90 0 0"
-          align="center"
-          color="#ffffff"
-          width="4"
-          side="double"
-        ></a-text>
       </a-marker>
-
-      <!-- Una sola cámara -->
 
       <a-entity camera></a-entity>
     </a-scene>
 
     <script>
-      const escena =
-        document.querySelector("a-scene");
+      window.addEventListener("DOMContentLoaded", () => {
+        const marcador = document.getElementById("marcadorHiro");
+        const estado = document.getElementById("estado");
 
-      const marcador =
-        document.getElementById("marcadorPersonalizado");
+        marcador.addEventListener("markerFound", () => {
+          estado.textContent = "Marcador Hiro detectado";
+          estado.style.background = "rgba(0, 120, 60, 0.85)";
+        });
 
-      const estado =
-        document.getElementById("estado");
-
-      const textoEstado =
-        document.getElementById("textoEstado");
-
-      const guia =
-        document.getElementById("guia");
-
-      const mensajeGuia =
-        document.getElementById("mensajeGuia");
-
-      const resultado =
-        document.getElementById("resultado");
-
-      const pantallaCarga =
-        document.getElementById("cargando");
-
-      const datoCamara =
-        document.querySelector(".dato--camara");
-
-      const datoMarcador =
-        document.querySelector(".dato--marcador");
-
-      let marcadorVisible = false;
-
-      marcador.addEventListener("markerFound", () => {
-        marcadorVisible = true;
-
-        estado.classList.add("estado--detectado");
-
-        textoEstado.textContent =
-          "Marcador detectado";
-
-        guia.classList.add("guia--detectada");
-
-        mensajeGuia.textContent =
-          "Marcador detectado";
-
-        resultado.textContent =
-          "Reconocimiento correcto. El cubo naranja debe mantenerse unido al marcador.";
-
-        datoMarcador.textContent =
-          "Marcador: detectado";
-      });
-
-      marcador.addEventListener("markerLost", () => {
-        marcadorVisible = false;
-
-        estado.classList.remove("estado--detectado");
-
-        textoEstado.textContent =
-          "Cámara activa — buscando marcador...";
-
-        guia.classList.remove("guia--detectada");
-
-        mensajeGuia.textContent =
-          "Enfoca el marcador personalizado";
-
-        resultado.textContent =
-          "Mantén visible todo el marcador, evita reflejos y mejora la iluminación.";
-
-        datoMarcador.textContent =
-          "Marcador: buscando";
-      });
-
-escena.addEventListener("loaded", () => {
-  window.setTimeout(() => {
-    pantallaCarga.classList.add("cargando--oculto");
-
-    datoCamara.textContent = "Cámara: activa";
-
-    if (!marcadorVisible) {
-      textoEstado.textContent =
-        "Cámara activa — buscando marcador...";
-    }
-  }, 1200);
-});
-
-      window.addEventListener("camera-init", () => {
-        datoCamara.textContent =
-          "Cámara: activa";
-
-        if (!marcadorVisible) {
-          textoEstado.textContent =
-            "Cámara activa — buscando marcador...";
-        }
-      });
-
-      window.addEventListener("arjs-video-loaded", () => {
-        datoCamara.textContent =
-          "Cámara: activa";
-
-        if (!marcadorVisible) {
-          textoEstado.textContent =
-            "Cámara activa — buscando marcador...";
-        }
-      });
-
-      window.addEventListener("camera-error", (evento) => {
-        console.error(
-          "No se pudo iniciar la cámara:",
-          evento.detail || evento
-        );
-
-        datoCamara.textContent =
-          "Cámara: error";
-
-        textoEstado.textContent =
-          "No se pudo iniciar la cámara";
-
-        resultado.textContent =
-          "Revisa los permisos del navegador y utiliza HTTPS o localhost.";
-      });
-
-      window.addEventListener("error", (evento) => {
-        console.warn(
-          "Aviso durante la prueba:",
-          evento.message || evento.error
-        );
+        marcador.addEventListener("markerLost", () => {
+          estado.textContent = "Marcador perdido — vuelve a enfocarlo";
+          estado.style.background = "rgba(160, 90, 0, 0.85)";
+        });
       });
     </script>
   </body>
