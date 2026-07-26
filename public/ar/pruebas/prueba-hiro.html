@@ -343,13 +343,18 @@
           <div class="visor-superior">
             <model-viewer
               id="visorModelo"
-              src="https://modelviewer.dev/shared-assets/models/Astronaut.glb"
-              alt="Modelo tridimensional educativo"
+             src="/ar/models/extintores/extintor-abc.glb"
+  alt="Modelo tridimensional de extintor PQS ABC"
               ar
               ar-modes="webxr scene-viewer quick-look"
               ar-placement="floor"
               ar-scale="auto"
               camera-controls
+                camera-orbit="30deg 75deg 115%"
+camera-target="0m 0.35m 0m"
+min-camera-orbit="auto auto 70%"
+max-camera-orbit="auto auto 180%"
+
               auto-rotate
               autoplay
               shadow-intensity="1.5"
@@ -399,6 +404,8 @@
                 Manguera
               </button>
             </model-viewer>
+
+            
           </div>
 
           <div class="controles-modelo">
