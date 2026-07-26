@@ -23,7 +23,7 @@
         --texto: #f8fafc;
         --texto-secundario: #cbd5e1;
         --naranja: #fb923c;
-        --naranja-fuerte: #ea580c;
+        --naranja-claro: #fdba74;
         --borde: rgba(251, 146, 60, 0.5);
       }
 
@@ -68,7 +68,7 @@
         line-height: 1.55;
       }
 
-      .estado {
+      .compatibilidad {
         display: flex;
         flex-wrap: wrap;
         justify-content: center;
@@ -76,7 +76,7 @@
         margin-top: 14px;
       }
 
-      .estado span {
+      .compatibilidad span {
         padding: 8px 12px;
         border: 1px solid var(--borde);
         border-radius: 999px;
@@ -100,11 +100,35 @@
         background: var(--panel);
       }
 
+      .visor-modelo {
+        position: relative;
+      }
+
       model-viewer {
         width: 100%;
         height: 590px;
         background:
           radial-gradient(circle at 50% 42%, #334155 0%, #111827 65%);
+      }
+
+      .boton-ra {
+        position: absolute;
+        right: 18px;
+        bottom: 18px;
+        z-index: 20;
+        padding: 15px 20px;
+        border: 1px solid var(--naranja-claro);
+        border-radius: 14px;
+        color: #111827;
+        font-size: 17px;
+        font-weight: 900;
+        background: var(--naranja);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+        cursor: pointer;
+      }
+
+      .boton-ra:hover {
+        background: var(--naranja-claro);
       }
 
       .hotspot {
@@ -116,35 +140,12 @@
         font-size: 13px;
         font-weight: 800;
         white-space: nowrap;
-        background: rgba(2, 6, 23, 0.88);
+        background: rgba(2, 6, 23, 0.9);
         cursor: pointer;
       }
 
       .mostrar-hotspots .hotspot {
         display: block;
-      }
-
-      .boton-ra-externo {
-        display: block;
-        width: calc(100% - 28px);
-        margin: 14px;
-        padding: 16px;
-        border: 1px solid #fdba74;
-        border-radius: 14px;
-        color: #111827;
-        font-size: 17px;
-        font-weight: 900;
-        background: var(--naranja);
-        cursor: pointer;
-      }
-
-      .boton-ra-externo:hover {
-        background: #fdba74;
-      }
-
-      .boton-ra-externo:disabled {
-        opacity: 0.65;
-        cursor: wait;
       }
 
       .controles-modelo {
@@ -188,13 +189,13 @@
 
       .selector-clases {
         display: grid;
-        grid-template-columns: repeat(5, 1fr);
-        gap: 8px;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 9px;
         margin: 18px 0;
       }
 
       .boton-clase {
-        min-height: 48px;
+        min-height: 50px;
         border: 1px solid var(--borde);
         border-radius: 12px;
         color: var(--texto);
@@ -278,7 +279,7 @@
       .paso strong {
         display: block;
         margin-bottom: 7px;
-        color: #fdba74;
+        color: var(--naranja-claro);
       }
 
       @media (max-width: 780px) {
@@ -301,20 +302,18 @@
 
       @media (max-width: 480px) {
         model-viewer {
-          height: 500px;
+          height: 510px;
         }
 
         .controles-modelo {
           grid-template-columns: 1fr;
         }
 
-        .selector-clases {
-          grid-template-columns: repeat(5, 1fr);
-        }
-
-        .boton-clase {
-          min-height: 44px;
-          padding: 6px;
+        .boton-ra {
+          right: 12px;
+          bottom: 12px;
+          padding: 13px 16px;
+          font-size: 15px;
         }
       }
     </style>
@@ -330,75 +329,78 @@
           y colócalo en tu entorno mediante la cámara.
         </p>
 
-        <div class="estado">
-          <span>Compatible con Android</span>
-          <span>Compatible con iPhone</span>
+        <div class="compatibilidad">
+          <span>Android: WebXR o Scene Viewer</span>
+          <span>iPhone: Quick Look</span>
           <span>Modo 3D disponible como respaldo</span>
         </div>
       </header>
 
       <section class="contenido">
         <div class="visor-contenedor">
-          <model-viewer
-            id="visorModelo"
-            src="/ar/models/extintores/extintor-abc.glb"
-            alt="Modelo tridimensional de extintor PQS ABC"
-            ar
-            ar-modes="webxr scene-viewer quick-look"
-            ar-placement="floor"
-            ar-scale="auto"
-            camera-controls
-            camera-orbit="25deg 75deg 105%"
-            camera-target="0m 0.37m 0m"
-            min-camera-orbit="auto auto 65%"
-            max-camera-orbit="auto auto 180%"
-            auto-rotate
-            shadow-intensity="1.5"
-            environment-image="neutral"
-            exposure="1"
-            touch-action="pan-y"
-          >
-            <button
-              class="hotspot"
-              slot="hotspot-pasador"
-              data-position="0.075 0.685 -0.035"
-              data-normal="0 0 1"
-              data-info="Pasador de seguridad: se retira antes de presionar la palanca."
-              type="button"
+          <div class="visor-modelo">
+            <model-viewer
+              id="visorModelo"
+              src="/ar/models/extintores/extintor-abc.glb"
+              alt="Modelo tridimensional de extintor PQS ABC"
+              ar
+              ar-modes="webxr scene-viewer quick-look"
+              ar-placement="floor"
+              ar-scale="auto"
+              camera-controls
+              camera-orbit="25deg 75deg 105%"
+              camera-target="0m 0.37m 0m"
+              min-camera-orbit="auto auto 65%"
+              max-camera-orbit="auto auto 180%"
+              auto-rotate
+              shadow-intensity="1.5"
+              environment-image="neutral"
+              exposure="1"
+              touch-action="pan-y"
             >
-              Pasador
-            </button>
+              <button
+                class="hotspot"
+                slot="hotspot-pasador"
+                data-position="0.075 0.685 -0.035"
+                data-normal="0 0 1"
+                data-info="Pasador de seguridad: debe retirarse antes de presionar la palanca."
+                type="button"
+              >
+                Pasador
+              </button>
 
-            <button
-              class="hotspot"
-              slot="hotspot-manometro"
-              data-position="0 0.64 0.075"
-              data-normal="0 0 1"
-              data-info="Manómetro: permite verificar si la presión está dentro del rango operativo."
-              type="button"
-            >
-              Manómetro
-            </button>
+              <button
+                class="hotspot"
+                slot="hotspot-manometro"
+                data-position="0 0.64 0.075"
+                data-normal="0 0 1"
+                data-info="Manómetro: permite comprobar si la presión está dentro del rango operativo."
+                type="button"
+              >
+                Manómetro
+              </button>
 
-            <button
-              class="hotspot"
-              slot="hotspot-manguera"
-              data-position="0.16 0.36 -0.055"
-              data-normal="1 0 0"
-              data-info="Manguera y boquilla: deben apuntarse hacia la base del fuego."
-              type="button"
-            >
-              Manguera
-            </button>
-          </model-viewer>
+              <button
+                class="hotspot"
+                slot="hotspot-manguera"
+                data-position="0.16 0.36 -0.055"
+                data-normal="1 0 0"
+                data-info="Manguera y boquilla: deben apuntarse hacia la base del fuego."
+                type="button"
+              >
+                Manguera
+              </button>
 
-          <button
-            id="botonRAExterno"
-            class="boton-ra-externo"
-            type="button"
-          >
-            Ver en mi espacio
-          </button>
+              <button
+                id="botonRA"
+                class="boton-ra"
+                slot="ar-button"
+                type="button"
+              >
+                Ver en mi espacio
+              </button>
+            </model-viewer>
+          </div>
 
           <div class="controles-modelo">
             <button id="botonGiro" class="control activo" type="button">
@@ -424,23 +426,15 @@
 
           <div class="selector-clases">
             <button class="boton-clase activo" data-clase="A" type="button">
-              A
+              Clase A
             </button>
 
             <button class="boton-clase" data-clase="B" type="button">
-              B
+              Clase B
             </button>
 
             <button class="boton-clase" data-clase="C" type="button">
-              C
-            </button>
-
-            <button class="boton-clase" data-clase="D" type="button">
-              D
-            </button>
-
-            <button class="boton-clase" data-clase="K" type="button">
-              K
+              Clase C
             </button>
           </div>
 
@@ -454,7 +448,7 @@
             </div>
 
             <div class="fila">
-              <strong>Agente habitual</strong>
+              <strong>Agente recomendado</strong>
 
               <span id="agenteClase">
                 Agua, espuma o polvo químico multipropósito.
@@ -465,12 +459,12 @@
               <strong>Identificación</strong>
 
               <span id="identificacionClase">
-                Símbolo A y referencia a combustibles sólidos.
+                Símbolo A y referencia a materiales sólidos.
               </span>
             </div>
 
             <div class="fila">
-              <strong>Uso educativo</strong>
+              <strong>Aplicación</strong>
 
               <span id="usoClase">
                 Enfriar el material y evitar que vuelva a encenderse.
@@ -483,7 +477,7 @@
           </div>
 
           <div id="mensajeDinamico" aria-live="polite">
-            El modelo está cargando. Puedes girarlo o ampliar la vista.
+            Cargando el extintor tridimensional...
           </div>
         </aside>
       </section>
@@ -494,7 +488,7 @@
         <div class="pasos">
           <div class="paso">
             <strong>1. Explora el extintor</strong>
-            Gíralo, amplíalo y obsérvalo desde distintos ángulos.
+            Gíralo, amplíalo y obsérvalo desde diferentes ángulos.
           </div>
 
           <div class="paso">
@@ -515,82 +509,68 @@
       const datosClases = {
         A: {
           titulo: "Clase A",
+
           resumen:
             "Incendios producidos por materiales sólidos combustibles comunes.",
+
           materiales:
             "Madera, papel, cartón, tela, caucho y algunos plásticos.",
+
           agente:
             "Agua, espuma o polvo químico multipropósito.",
+
           identificacion:
-            "Símbolo A y referencia a combustibles sólidos.",
+            "Símbolo A y referencia a materiales sólidos combustibles.",
+
           uso:
             "Enfriar el material y reducir la posibilidad de reignición.",
+
           advertencia:
             "No utilizar agua cuando exista riesgo eléctrico activo.",
         },
 
         B: {
           titulo: "Clase B",
+
           resumen:
             "Incendios relacionados con líquidos inflamables y combustibles.",
+
           materiales:
             "Gasolina, pinturas, solventes, alcoholes, aceites y combustibles.",
+
           agente:
             "Espuma, dióxido de carbono o polvo químico seco.",
+
           identificacion:
             "Símbolo B y referencia a líquidos inflamables.",
+
           uso:
-            "Sofocar el fuego e interrumpir el contacto con el oxígeno.",
+            "Sofocar el fuego e interrumpir el contacto entre el combustible y el oxígeno.",
+
           advertencia:
-            "No aplicar chorros de agua directos porque pueden dispersar el líquido.",
+            "No aplicar chorros de agua directos porque pueden dispersar el líquido inflamable.",
         },
 
         C: {
           titulo: "Clase C",
+
           resumen:
-            "Incendios donde intervienen equipos eléctricos energizados.",
+            "Incendios donde intervienen equipos o instalaciones eléctricas energizadas.",
+
           materiales:
-            "Tableros, motores, cables, computadoras y equipos eléctricos.",
+            "Tableros eléctricos, motores, cables, computadoras y equipos energizados.",
+
           agente:
             "Dióxido de carbono o polvo químico seco no conductor.",
+
           identificacion:
             "Símbolo C y referencia a equipos eléctricos energizados.",
+
           uso:
-            "Controlar el fuego sin emplear agentes conductores de electricidad.",
+            "Controlar el fuego utilizando un agente que no conduzca electricidad.",
+
           advertencia:
             "Desenergizar el equipo siempre que sea posible antes de intervenir.",
-        },
-
-        D: {
-          titulo: "Clase D",
-          resumen:
-            "Incendios producidos por metales combustibles.",
-          materiales:
-            "Magnesio, titanio, sodio, potasio, litio y otros metales reactivos.",
-          agente:
-            "Polvos especiales formulados para el metal involucrado.",
-          identificacion:
-            "Símbolo D y referencia específica a metales combustibles.",
-          uso:
-            "Aislar la reacción y absorber el calor con un agente especializado.",
-          advertencia:
-            "El extintor ABC mostrado no reemplaza un extintor especial de clase D.",
-        },
-
-        K: {
-          titulo: "Clase K",
-          resumen:
-            "Incendios producidos por aceites y grasas de cocción.",
-          materiales:
-            "Aceites vegetales, grasas animales y equipos de cocina industrial.",
-          agente:
-            "Agente químico húmedo diseñado para fuegos de cocina.",
-          identificacion:
-            "Símbolo K y referencia a aceites y grasas de cocción.",
-          uso:
-            "Enfriar y formar una capa que reduzca la liberación de vapores.",
-          advertencia:
-            "El extintor ABC mostrado no reemplaza un extintor especial de clase K.",
         },
       };
 
@@ -598,7 +578,6 @@
       const botonGiro = document.getElementById("botonGiro");
       const botonPuntos = document.getElementById("botonPuntos");
       const botonReiniciar = document.getElementById("botonReiniciar");
-      const botonRAExterno = document.getElementById("botonRAExterno");
       const mensaje = document.getElementById("mensajeDinamico");
 
       let giroActivo = true;
@@ -606,7 +585,9 @@
 
       function ocultarPartes() {
         puntosVisibles = false;
+
         visor.classList.remove("mostrar-hotspots");
+
         botonPuntos.textContent = "Mostrar partes";
         botonPuntos.classList.remove("activo");
       }
@@ -617,27 +598,50 @@
         visor.fieldOfView = "auto";
       }
 
+      function activarGiro() {
+        giroActivo = true;
+
+        visor.setAttribute("auto-rotate", "");
+
+        botonGiro.textContent = "Detener giro";
+        botonGiro.classList.add("activo");
+      }
+
       function seleccionarClase(clase) {
         const datos = datosClases[clase];
 
         ocultarPartes();
         reiniciarVista();
+        activarGiro();
 
-        document.getElementById("tituloClase").textContent = datos.titulo;
-        document.getElementById("resumenClase").textContent = datos.resumen;
+        document.getElementById("tituloClase").textContent =
+          datos.titulo;
+
+        document.getElementById("resumenClase").textContent =
+          datos.resumen;
+
         document.getElementById("materialesClase").textContent =
           datos.materiales;
-        document.getElementById("agenteClase").textContent = datos.agente;
+
+        document.getElementById("agenteClase").textContent =
+          datos.agente;
+
         document.getElementById("identificacionClase").textContent =
           datos.identificacion;
-        document.getElementById("usoClase").textContent = datos.uso;
+
+        document.getElementById("usoClase").textContent =
+          datos.uso;
+
         document.getElementById("advertenciaClase").textContent =
           datos.advertencia;
 
         document.querySelectorAll(".boton-clase").forEach((boton) => {
+          const botonSeleccionado =
+            boton.dataset.clase === clase;
+
           boton.classList.toggle(
             "activo",
-            boton.dataset.clase === clase,
+            botonSeleccionado,
           );
         });
 
@@ -656,14 +660,20 @@
 
         if (giroActivo) {
           visor.setAttribute("auto-rotate", "");
+
           botonGiro.textContent = "Detener giro";
           botonGiro.classList.add("activo");
-          mensaje.textContent = "Rotación automática activada.";
+
+          mensaje.textContent =
+            "Rotación automática activada.";
         } else {
           visor.removeAttribute("auto-rotate");
+
           botonGiro.textContent = "Activar giro";
           botonGiro.classList.remove("activo");
-          mensaje.textContent = "Rotación automática detenida.";
+
+          mensaje.textContent =
+            "Rotación automática detenida.";
         }
       });
 
@@ -685,16 +695,17 @@
         );
 
         mensaje.textContent = puntosVisibles
-          ? "Pulsa Pasador, Manómetro o Manguera para conocer su función."
+          ? "Pulsa Pasador, Manómetro o Manguera para revisar su función."
           : "Las etiquetas fueron ocultadas.";
       });
 
       botonReiniciar.addEventListener("click", () => {
         reiniciarVista();
         ocultarPartes();
+        activarGiro();
 
         mensaje.textContent =
-          "Vista reiniciada y etiquetas ocultadas.";
+          "Vista reiniciada, etiquetas ocultadas y giro activado.";
       });
 
       document.querySelectorAll(".hotspot").forEach((punto) => {
@@ -705,34 +716,7 @@
 
       visor.addEventListener("load", () => {
         mensaje.textContent =
-          "Extintor cargado correctamente. Puedes girarlo, ampliarlo o activar la RA.";
-      });
-
-      botonRAExterno.addEventListener("click", async () => {
-        botonRAExterno.disabled = true;
-        botonRAExterno.textContent =
-          "Iniciando realidad aumentada...";
-
-        mensaje.textContent =
-          "Preparando la cámara y el modelo tridimensional...";
-
-        try {
-          await visor.activateAR();
-
-          mensaje.textContent =
-            "Mueve lentamente el celular para detectar una superficie.";
-        } catch (error) {
-          console.error(
-            "No se pudo iniciar la realidad aumentada:",
-            error,
-          );
-
-          mensaje.textContent =
-            "No se pudo abrir la RA. Abre la página directamente en Safari para iPhone o Chrome para Android.";
-
-          botonRAExterno.disabled = false;
-          botonRAExterno.textContent = "Ver en mi espacio";
-        }
+          "Extintor cargado correctamente. Puedes girarlo, ampliar la vista o activar la realidad aumentada.";
       });
 
       visor.addEventListener("ar-status", (evento) => {
@@ -740,7 +724,7 @@
 
         if (estado === "session-started") {
           mensaje.textContent =
-            "Cámara RA activa. Mueve el celular para detectar una superficie.";
+            "Cámara RA activa. Mueve lentamente el celular para detectar una superficie.";
         }
 
         if (estado === "object-placed") {
@@ -750,15 +734,12 @@
 
         if (estado === "failed") {
           mensaje.textContent =
-            "La RA no pudo iniciarse. Puedes continuar usando el modo 3D.";
-
-          botonRAExterno.disabled = false;
-          botonRAExterno.textContent = "Ver en mi espacio";
+            "La RA no pudo iniciarse. En iPhone abre esta página directamente en Safari; en Android utiliza Chrome.";
         }
 
         if (estado === "not-presenting") {
-          botonRAExterno.disabled = false;
-          botonRAExterno.textContent = "Ver en mi espacio";
+          mensaje.textContent =
+            "Has regresado al modo educativo 3D.";
         }
       });
     </script>
