@@ -134,20 +134,21 @@
       </header>
 
       <section class="visor">
-        <model-viewer
-          id="visorModelo"
-          src="https://modelviewer.dev/shared-assets/models/Astronaut.glb"
-          alt="Modelo tridimensional de prueba"
-          ar
-          ar-modes="webxr scene-viewer quick-look"
-          ar-placement="floor"
-          ar-scale="auto"
-          camera-controls
-          auto-rotate
-          shadow-intensity="1"
-          exposure="1"
-          touch-action="pan-y"
-        >
+<model-viewer
+  id="visorModelo"
+  src="https://modelviewer.dev/shared-assets/models/Astronaut.glb"
+  ios-src="https://modelviewer.dev/shared-assets/models/Astronaut.usdz"
+  alt="Modelo tridimensional de un astronauta"
+  ar
+  ar-modes="quick-look webxr scene-viewer"
+  ar-placement="floor"
+  ar-scale="auto"
+  camera-controls
+  auto-rotate
+  shadow-intensity="1"
+  exposure="1"
+  touch-action="pan-y"
+>
           <button
             class="boton-ra"
             slot="ar-button"
