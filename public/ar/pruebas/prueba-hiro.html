@@ -21,7 +21,7 @@
         --panel: #0f172a;
         --panel-claro: #172033;
         --texto: #f8fafc;
-        --texto-secundario: #cbd5e1;
+        --secundario: #cbd5e1;
         --naranja: #fb923c;
         --naranja-claro: #fdba74;
         --borde: rgba(251, 146, 60, 0.5);
@@ -45,7 +45,7 @@
       }
 
       .pagina {
-        width: min(100%, 980px);
+        width: min(100%, 1000px);
         margin: 0 auto;
         padding: 18px;
       }
@@ -58,13 +58,13 @@
       .encabezado h1 {
         margin: 0 0 10px;
         color: var(--naranja);
-        font-size: clamp(27px, 6vw, 44px);
+        font-size: clamp(28px, 6vw, 44px);
       }
 
       .encabezado p {
         max-width: 760px;
         margin: 0 auto;
-        color: var(--texto-secundario);
+        color: var(--secundario);
         line-height: 1.55;
       }
 
@@ -80,14 +80,14 @@
         padding: 8px 12px;
         border: 1px solid var(--borde);
         border-radius: 999px;
-        color: var(--texto-secundario);
+        color: var(--secundario);
         font-size: 14px;
         background: rgba(15, 23, 42, 0.85);
       }
 
       .contenido {
         display: grid;
-        grid-template-columns: minmax(0, 1.5fr) minmax(280px, 0.8fr);
+        grid-template-columns: minmax(0, 1.45fr) minmax(280px, 0.8fr);
         gap: 18px;
       }
 
@@ -98,6 +98,30 @@
         border: 1px solid var(--borde);
         border-radius: 22px;
         background: var(--panel);
+      }
+
+      .selector-extintores {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 9px;
+        padding: 14px;
+        border-bottom: 1px solid var(--borde);
+      }
+
+      .boton-extintor {
+        min-height: 52px;
+        padding: 9px;
+        border: 1px solid var(--borde);
+        border-radius: 12px;
+        color: var(--texto);
+        font-weight: 900;
+        background: var(--panel-claro);
+        cursor: pointer;
+      }
+
+      .boton-extintor.activo {
+        color: #111827;
+        background: var(--naranja);
       }
 
       .visor-modelo {
@@ -115,7 +139,7 @@
         position: absolute;
         right: 18px;
         bottom: 18px;
-        z-index: 20;
+        z-index: 30;
         padding: 15px 20px;
         border: 1px solid var(--naranja-claro);
         border-radius: 14px;
@@ -136,7 +160,7 @@
         padding: 8px 11px;
         border: 1px solid rgba(255, 255, 255, 0.55);
         border-radius: 999px;
-        color: #ffffff;
+        color: white;
         font-size: 13px;
         font-weight: 800;
         white-space: nowrap;
@@ -183,33 +207,12 @@
 
       .panel p {
         margin: 0;
-        color: var(--texto-secundario);
+        color: var(--secundario);
         line-height: 1.55;
       }
 
-      .selector-clases {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 9px;
-        margin: 18px 0;
-      }
-
-      .boton-clase {
-        min-height: 50px;
-        border: 1px solid var(--borde);
-        border-radius: 12px;
-        color: var(--texto);
-        font-weight: 900;
-        background: var(--panel-claro);
-        cursor: pointer;
-      }
-
-      .boton-clase.activo {
-        color: #111827;
-        background: var(--naranja);
-      }
-
       .ficha {
+        margin-top: 18px;
         padding: 16px;
         border: 1px solid rgba(148, 163, 184, 0.22);
         border-radius: 16px;
@@ -228,11 +231,11 @@
       .fila strong {
         display: block;
         margin-bottom: 4px;
-        color: #ffffff;
+        color: white;
       }
 
       .fila span {
-        color: var(--texto-secundario);
+        color: var(--secundario);
         line-height: 1.45;
       }
 
@@ -250,7 +253,7 @@
         margin-top: 14px;
         padding: 12px;
         border-radius: 12px;
-        color: var(--texto-secundario);
+        color: var(--secundario);
         background: rgba(2, 6, 23, 0.55);
       }
 
@@ -305,6 +308,10 @@
           height: 510px;
         }
 
+        .selector-extintores {
+          grid-template-columns: 1fr;
+        }
+
         .controles-modelo {
           grid-template-columns: 1fr;
         }
@@ -325,24 +332,50 @@
         <h1>Extintores en realidad aumentada</h1>
 
         <p>
-          Explora el extintor PQS ABC en 3D, identifica sus partes esenciales
-          y colócalo en tu entorno mediante la cámara.
+          Selecciona un extintor, explóralo en 3D, identifica sus partes
+          esenciales y colócalo en tu entorno.
         </p>
 
         <div class="compatibilidad">
           <span>Android: WebXR o Scene Viewer</span>
           <span>iPhone: Quick Look</span>
-          <span>Modo 3D disponible como respaldo</span>
+          <span>Modo 3D como respaldo</span>
         </div>
       </header>
 
       <section class="contenido">
         <div class="visor-contenedor">
+          <div class="selector-extintores">
+            <button
+              class="boton-extintor activo"
+              data-tipo="ABC"
+              type="button"
+            >
+              PQS ABC
+            </button>
+
+            <button
+              class="boton-extintor"
+              data-tipo="B"
+              type="button"
+            >
+              Clase B · Espuma
+            </button>
+
+            <button
+              class="boton-extintor"
+              data-tipo="C"
+              type="button"
+            >
+              Clase C · CO₂
+            </button>
+          </div>
+
           <div class="visor-modelo">
             <model-viewer
               id="visorModelo"
               src="/ar/models/extintores/extintor-abc.glb"
-              alt="Modelo tridimensional de extintor PQS ABC"
+              alt="Extintor PQS ABC"
               ar
               ar-modes="webxr scene-viewer quick-look"
               ar-placement="floor"
@@ -359,33 +392,33 @@
               touch-action="pan-y"
             >
               <button
+                id="hotspotUno"
                 class="hotspot"
-                slot="hotspot-pasador"
+                slot="hotspot-uno"
                 data-position="0.075 0.685 -0.035"
                 data-normal="0 0 1"
-                data-info="Pasador de seguridad: debe retirarse antes de presionar la palanca."
                 type="button"
               >
                 Pasador
               </button>
 
               <button
+                id="hotspotDos"
                 class="hotspot"
-                slot="hotspot-manometro"
+                slot="hotspot-dos"
                 data-position="0 0.64 0.075"
                 data-normal="0 0 1"
-                data-info="Manómetro: permite comprobar si la presión está dentro del rango operativo."
                 type="button"
               >
                 Manómetro
               </button>
 
               <button
+                id="hotspotTres"
                 class="hotspot"
-                slot="hotspot-manguera"
+                slot="hotspot-tres"
                 data-position="0.16 0.36 -0.055"
                 data-normal="1 0 0"
-                data-info="Manguera y boquilla: deben apuntarse hacia la base del fuego."
                 type="button"
               >
                 Manguera
@@ -418,66 +451,49 @@
         </div>
 
         <aside class="panel">
-          <h2 id="tituloClase">Clase A</h2>
+          <h2 id="tituloExtintor">Extintor PQS ABC</h2>
 
-          <p id="resumenClase">
-            Incendios producidos por materiales sólidos combustibles comunes.
+          <p id="resumenExtintor">
+            Extintor multipropósito para fuegos de clases A, B y C.
           </p>
-
-          <div class="selector-clases">
-            <button class="boton-clase activo" data-clase="A" type="button">
-              Clase A
-            </button>
-
-            <button class="boton-clase" data-clase="B" type="button">
-              Clase B
-            </button>
-
-            <button class="boton-clase" data-clase="C" type="button">
-              Clase C
-            </button>
-          </div>
 
           <div class="ficha">
             <div class="fila">
-              <strong>Materiales involucrados</strong>
-
-              <span id="materialesClase">
-                Madera, papel, cartón, tela y algunos plásticos.
+              <strong>Aplicación principal</strong>
+              <span id="aplicacionExtintor">
+                Madera, papel, telas, líquidos inflamables y equipos eléctricos.
               </span>
             </div>
 
             <div class="fila">
-              <strong>Agente recomendado</strong>
-
-              <span id="agenteClase">
-                Agua, espuma o polvo químico multipropósito.
+              <strong>Agente extintor</strong>
+              <span id="agenteExtintor">
+                Polvo químico seco multipropósito.
               </span>
             </div>
 
             <div class="fila">
-              <strong>Identificación</strong>
-
-              <span id="identificacionClase">
-                Símbolo A y referencia a materiales sólidos.
+              <strong>Partes esenciales</strong>
+              <span id="partesExtintor">
+                Pasador, manómetro y manguera.
               </span>
             </div>
 
             <div class="fila">
-              <strong>Aplicación</strong>
-
-              <span id="usoClase">
-                Enfriar el material y evitar que vuelva a encenderse.
+              <strong>Uso básico</strong>
+              <span id="usoExtintor">
+                Retirar el pasador, apuntar a la base y presionar la palanca.
               </span>
             </div>
           </div>
 
-          <div id="advertenciaClase" class="advertencia">
-            No utilizar agua cuando exista riesgo eléctrico.
+          <div id="advertenciaExtintor" class="advertencia">
+            Mantener una ruta de salida y no intervenir si el fuego es
+            incontrolable.
           </div>
 
           <div id="mensajeDinamico" aria-live="polite">
-            Cargando el extintor tridimensional...
+            Cargando el modelo tridimensional...
           </div>
         </aside>
       </section>
@@ -487,104 +503,195 @@
 
         <div class="pasos">
           <div class="paso">
-            <strong>1. Explora el extintor</strong>
-            Gíralo, amplíalo y obsérvalo desde diferentes ángulos.
+            <strong>1. Selecciona</strong>
+            Elige PQS ABC, espuma o CO₂.
           </div>
 
           <div class="paso">
-            <strong>2. Identifica sus partes</strong>
-            Pulsa “Mostrar partes” y selecciona una etiqueta.
+            <strong>2. Explora</strong>
+            Gira el modelo y activa sus partes esenciales.
           </div>
 
           <div class="paso">
-            <strong>3. Activa la RA</strong>
-            Pulsa “Ver en mi espacio”, detecta una superficie y coloca el
-            extintor.
+            <strong>3. Colócalo</strong>
+            Pulsa “Ver en mi espacio” desde Safari o Chrome compatible.
           </div>
         </div>
       </section>
     </main>
 
     <script>
-      const datosClases = {
-        A: {
-          titulo: "Clase A",
+      const datosExtintores = {
+        ABC: {
+          nombre: "Extintor PQS ABC",
+          modelo: "/ar/models/extintores/extintor-abc.glb",
+          alt: "Extintor PQS ABC",
 
           resumen:
-            "Incendios producidos por materiales sólidos combustibles comunes.",
+            "Extintor multipropósito para fuegos de clases A, B y C.",
 
-          materiales:
-            "Madera, papel, cartón, tela, caucho y algunos plásticos.",
+          aplicacion:
+            "Madera, papel, telas, líquidos inflamables y equipos eléctricos.",
 
           agente:
-            "Agua, espuma o polvo químico multipropósito.",
+            "Polvo químico seco multipropósito.",
 
-          identificacion:
-            "Símbolo A y referencia a materiales sólidos combustibles.",
+          partes:
+            "Pasador, manómetro y manguera.",
 
           uso:
-            "Enfriar el material y reducir la posibilidad de reignición.",
+            "Retirar el pasador, apuntar a la base y presionar la palanca.",
 
           advertencia:
-            "No utilizar agua cuando exista riesgo eléctrico activo.",
+            "Mantener una ruta de salida y no intervenir si el fuego es incontrolable.",
+
+          hotspots: [
+            {
+              texto: "Pasador",
+              posicion: "0.075 0.685 -0.035",
+              normal: "0 0 1",
+              informacion:
+                "Pasador: debe retirarse antes de accionar el extintor.",
+            },
+            {
+              texto: "Manómetro",
+              posicion: "0 0.64 0.075",
+              normal: "0 0 1",
+              informacion:
+                "Manómetro: permite comprobar si la presión es adecuada.",
+            },
+            {
+              texto: "Manguera",
+              posicion: "0.16 0.36 -0.055",
+              normal: "1 0 0",
+              informacion:
+                "Manguera: debe dirigirse hacia la base del fuego.",
+            },
+          ],
         },
 
         B: {
-          titulo: "Clase B",
+          nombre: "Extintor de espuma · Clase B",
+          modelo:
+            "/ar/models/extintores/extintor-b-espuma.glb",
+          alt: "Extintor de espuma para clase B",
 
           resumen:
-            "Incendios relacionados con líquidos inflamables y combustibles.",
+            "Extintor diseñado principalmente para líquidos inflamables.",
 
-          materiales:
-            "Gasolina, pinturas, solventes, alcoholes, aceites y combustibles.",
+          aplicacion:
+            "Gasolina, pinturas, solventes, aceites y otros líquidos inflamables.",
 
           agente:
-            "Espuma, dióxido de carbono o polvo químico seco.",
+            "Espuma extintora que cubre y separa el combustible del oxígeno.",
 
-          identificacion:
-            "Símbolo B y referencia a líquidos inflamables.",
+          partes:
+            "Pasador, manómetro y manguera aplicadora.",
 
           uso:
-            "Sofocar el fuego e interrumpir el contacto entre el combustible y el oxígeno.",
+            "Aplicar cuidadosamente para formar una capa sobre el combustible.",
 
           advertencia:
-            "No aplicar chorros de agua directos porque pueden dispersar el líquido inflamable.",
+            "No utilizar sobre instalaciones eléctricas energizadas sin confirmar su compatibilidad.",
+
+          hotspots: [
+            {
+              texto: "Pasador",
+              posicion: "0.075 0.685 -0.035",
+              normal: "0 0 1",
+              informacion:
+                "Pasador: evita el accionamiento accidental.",
+            },
+            {
+              texto: "Manómetro",
+              posicion: "0 0.64 0.075",
+              normal: "0 0 1",
+              informacion:
+                "Manómetro: indica el estado de presión del extintor.",
+            },
+            {
+              texto: "Manguera",
+              posicion: "0.16 0.35 -0.055",
+              normal: "1 0 0",
+              informacion:
+                "Manguera: permite aplicar la espuma de forma controlada.",
+            },
+          ],
         },
 
         C: {
-          titulo: "Clase C",
+          nombre: "Extintor de CO₂ · Clase C",
+          modelo:
+            "/ar/models/extintores/extintor-c-co2.glb",
+          alt: "Extintor de dióxido de carbono",
 
           resumen:
-            "Incendios donde intervienen equipos o instalaciones eléctricas energizadas.",
+            "Extintor para equipos eléctricos y algunos líquidos inflamables.",
 
-          materiales:
-            "Tableros eléctricos, motores, cables, computadoras y equipos energizados.",
+          aplicacion:
+            "Tableros, computadoras, motores y equipos eléctricos energizados.",
 
           agente:
-            "Dióxido de carbono o polvo químico seco no conductor.",
+            "Dióxido de carbono, que no deja residuos y no conduce electricidad.",
 
-          identificacion:
-            "Símbolo C y referencia a equipos eléctricos energizados.",
+          partes:
+            "Pasador, válvula y trompeta difusora.",
 
           uso:
-            "Controlar el fuego utilizando un agente que no conduzca electricidad.",
+            "Sujetar la empuñadura y dirigir la trompeta hacia la base del fuego.",
 
           advertencia:
-            "Desenergizar el equipo siempre que sea posible antes de intervenir.",
+            "No tocar directamente la trompeta durante la descarga porque alcanza temperaturas muy bajas.",
+
+          hotspots: [
+            {
+              texto: "Pasador",
+              posicion: "0.07 0.705 -0.035",
+              normal: "0 0 1",
+              informacion:
+                "Pasador: se retira antes de accionar la válvula.",
+            },
+            {
+              texto: "Válvula",
+              posicion: "0 0.69 0.045",
+              normal: "0 0 1",
+              informacion:
+                "Válvula: controla la liberación del dióxido de carbono.",
+            },
+            {
+              texto: "Trompeta",
+              posicion: "0.25 0.56 -0.07",
+              normal: "1 0 0",
+              informacion:
+                "Trompeta: dirige la descarga de CO₂ hacia el fuego.",
+            },
+          ],
         },
       };
 
       const visor = document.getElementById("visorModelo");
+      const botonesExtintor =
+        document.querySelectorAll(".boton-extintor");
+
       const botonGiro = document.getElementById("botonGiro");
       const botonPuntos = document.getElementById("botonPuntos");
-      const botonReiniciar = document.getElementById("botonReiniciar");
+      const botonReiniciar =
+        document.getElementById("botonReiniciar");
+
+      const hotspots = [
+        document.getElementById("hotspotUno"),
+        document.getElementById("hotspotDos"),
+        document.getElementById("hotspotTres"),
+      ];
+
       const mensaje = document.getElementById("mensajeDinamico");
 
+      let tipoActual = "ABC";
       let giroActivo = true;
-      let puntosVisibles = false;
+      let partesVisibles = false;
 
       function ocultarPartes() {
-        puntosVisibles = false;
+        partesVisibles = false;
 
         visor.classList.remove("mostrar-hotspots");
 
@@ -607,51 +714,78 @@
         botonGiro.classList.add("activo");
       }
 
-      function seleccionarClase(clase) {
-        const datos = datosClases[clase];
+      function actualizarHotspots(datos) {
+        datos.hotspots.forEach((parte, indice) => {
+          const hotspot = hotspots[indice];
+
+          hotspot.textContent = parte.texto;
+
+          hotspot.setAttribute(
+            "data-position",
+            parte.posicion,
+          );
+
+          hotspot.setAttribute(
+            "data-normal",
+            parte.normal,
+          );
+
+          hotspot.dataset.info = parte.informacion;
+        });
+      }
+
+      function actualizarInformacion(datos) {
+        document.getElementById("tituloExtintor").textContent =
+          datos.nombre;
+
+        document.getElementById("resumenExtintor").textContent =
+          datos.resumen;
+
+        document.getElementById("aplicacionExtintor").textContent =
+          datos.aplicacion;
+
+        document.getElementById("agenteExtintor").textContent =
+          datos.agente;
+
+        document.getElementById("partesExtintor").textContent =
+          datos.partes;
+
+        document.getElementById("usoExtintor").textContent =
+          datos.uso;
+
+        document.getElementById("advertenciaExtintor").textContent =
+          datos.advertencia;
+      }
+
+      function seleccionarExtintor(tipo) {
+        const datos = datosExtintores[tipo];
+
+        tipoActual = tipo;
 
         ocultarPartes();
         reiniciarVista();
         activarGiro();
 
-        document.getElementById("tituloClase").textContent =
-          datos.titulo;
+        visor.src = datos.modelo;
+        visor.alt = datos.alt;
 
-        document.getElementById("resumenClase").textContent =
-          datos.resumen;
+        actualizarHotspots(datos);
+        actualizarInformacion(datos);
 
-        document.getElementById("materialesClase").textContent =
-          datos.materiales;
-
-        document.getElementById("agenteClase").textContent =
-          datos.agente;
-
-        document.getElementById("identificacionClase").textContent =
-          datos.identificacion;
-
-        document.getElementById("usoClase").textContent =
-          datos.uso;
-
-        document.getElementById("advertenciaClase").textContent =
-          datos.advertencia;
-
-        document.querySelectorAll(".boton-clase").forEach((boton) => {
-          const botonSeleccionado =
-            boton.dataset.clase === clase;
-
+        botonesExtintor.forEach((boton) => {
           boton.classList.toggle(
             "activo",
-            botonSeleccionado,
+            boton.dataset.tipo === tipo,
           );
         });
 
         mensaje.textContent =
-          `${datos.titulo} seleccionada. La vista y las partes fueron reiniciadas.`;
+          `Cargando ${datos.nombre}...`;
       }
 
-      document.querySelectorAll(".boton-clase").forEach((boton) => {
+      botonesExtintor.forEach((boton) => {
         boton.addEventListener("click", () => {
-          seleccionarClase(boton.dataset.clase);
+          seleccionarExtintor(boton.dataset.tipo);
         });
       });
 
@@ -678,45 +812,47 @@
       });
 
       botonPuntos.addEventListener("click", () => {
-        puntosVisibles = !puntosVisibles;
+        partesVisibles = !partesVisibles;
 
         visor.classList.toggle(
           "mostrar-hotspots",
-          puntosVisibles,
+          partesVisibles,
         );
 
-        botonPuntos.textContent = puntosVisibles
+        botonPuntos.textContent = partesVisibles
           ? "Ocultar partes"
           : "Mostrar partes";
 
         botonPuntos.classList.toggle(
           "activo",
-          puntosVisibles,
+          partesVisibles,
         );
 
-        mensaje.textContent = puntosVisibles
-          ? "Pulsa Pasador, Manómetro o Manguera para revisar su función."
+        mensaje.textContent = partesVisibles
+          ? "Selecciona una etiqueta para conocer su función."
           : "Las etiquetas fueron ocultadas.";
       });
 
       botonReiniciar.addEventListener("click", () => {
-        reiniciarVista();
         ocultarPartes();
+        reiniciarVista();
         activarGiro();
 
         mensaje.textContent =
-          "Vista reiniciada, etiquetas ocultadas y giro activado.";
+          "Vista reiniciada, partes ocultadas y giro activado.";
       });
 
-      document.querySelectorAll(".hotspot").forEach((punto) => {
-        punto.addEventListener("click", () => {
-          mensaje.textContent = punto.dataset.info;
+      hotspots.forEach((hotspot) => {
+        hotspot.addEventListener("click", () => {
+          mensaje.textContent = hotspot.dataset.info;
         });
       });
 
       visor.addEventListener("load", () => {
+        const datos = datosExtintores[tipoActual];
+
         mensaje.textContent =
-          "Extintor cargado correctamente. Puedes girarlo, ampliar la vista o activar la realidad aumentada.";
+          `${datos.nombre} cargado. Puedes explorarlo o abrirlo en tu espacio.`;
       });
 
       visor.addEventListener("ar-status", (evento) => {
@@ -734,7 +870,7 @@
 
         if (estado === "failed") {
           mensaje.textContent =
-            "La RA no pudo iniciarse. En iPhone abre esta página directamente en Safari; en Android utiliza Chrome.";
+            "No fue posible iniciar la RA. En iPhone utiliza Safari y en Android utiliza Chrome.";
         }
 
         if (estado === "not-presenting") {
@@ -742,6 +878,8 @@
             "Has regresado al modo educativo 3D.";
         }
       });
+
+      actualizarHotspots(datosExtintores.ABC);
     </script>
   </body>
 </html>
